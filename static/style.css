@@ -1,0 +1,133 @@
+/* Estilos generales */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7fc; /* Azul claro, simboliza el cielo o el mar */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+.container {
+    text-align: center;
+    background: #ffffff; /* Fondo blanco para destacar el contenido */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Sombra suave para dar profundidad */
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    color: #003d7c; /* Azul oscuro, representa profesionalismo y confianza */
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+form {
+    margin-top: 15px;
+}
+
+input[type="file"] {
+    display: none; /* Ocultamos el input por defecto */
+}
+
+label.file-upload {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff; /* Azul brillante, representa energía y acción */
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+label.file-upload:hover {
+    background-color: #0056b3; /* Azul más oscuro al pasar el mouse */
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #003d7c; /* Azul oscuro para el botón principal */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #002e5b; /* Azul aún más oscuro al pasar el mouse */
+}
+
+/* Barra de progreso */
+.progress-container {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    background-color: #e0e0e0;
+    border-radius: 8px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #007bff; /* Azul brillante para la barra de progreso */
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+/* Animación de transporte */
+.transport-animation {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    animation: moveTransport 2s linear infinite;
+}
+
+.transport-animation img {
+    width: 30px;
+    height: auto;
+    margin-right: 10px;
+}
+
+@keyframes moveTransport {
+    0% {
+        left: 0;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Mensaje de estado */
+#statusMessage {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Logo personalizado */
+.logo {
+    width: 120px;
+    height: auto;
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}

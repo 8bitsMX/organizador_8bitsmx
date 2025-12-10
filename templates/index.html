@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Facturas</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #003d7c;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-top: 15px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        label.file-upload {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        label.file-upload:hover {
+            background-color: #0056b3;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #003d7c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #002e5b;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Botón de WhatsApp */
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Barra de progreso */
+        .progress-container {
+            position: relative;
+            width: 100%;
+            height: 30px;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #007bff;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 8px;
+        }
+
+        /* Mensaje de estado */
+        #statusMessage {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            min-height: 1.4em;
+        }
+
+        /* Logo (fallback si no existe) */
+        .logo {
+            width: 120px;
+            height: auto;
+            margin: 0 auto 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+
+        /* Spinner */
+        .spinner {
+            margin: 20px auto;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Contenedores ocultos por defecto */
+        #progressContainer {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo (fallback: si no hay logo.jpg, mostramos un placeholder) -->
+        <div class="logo-placeholder" style="
+            width: 120px;
+            height: 120px;
+            background: #003d7c;
+            margin: 0 auto 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        ">8 BITS MX</div>
+
+        <h1>Organizador de Archivos XML y PDF</h1>
+        <p>Selecciona un archivo ZIP que contenga los archivos XML y PDF.</p>
+
+        <form id="uploadForm">
+            <label for="zipFileInput" class="file-upload">Seleccionar Archivo ZIP</label>
+            <input type="file" name="zip_file" id="zipFileInput" accept=".zip" required>
+            <button type="submit" id="submitButton">Procesar y Descargar</button>
+        </form>
+
+        <!-- ✅ Botón de WhatsApp -->
+        <a href="https://wa.me/528442582527?text=¡Hola!%20Vi%20tu%20herramienta%20de%20organización%20de%20facturas%20y%20me%20encantaría%20conocer%20más%20herramientas%20como%20esta.%20¿Tienes%20otras%20soluciones%20automatizadas%20para%20negocios%3F"
+           target="_blank"
+           class="whatsapp-btn">
+           💬 ¿Necesitas una herramienta personalizada? ¡Escríbeme!
+        </a>
+
+        <!-- Contenedor de progreso -->
+        <div id="progressContainer">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+            <p id="statusMessage">Procesando archivos...</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("uploadForm");
+            const zipFileInput = document.getElementById("zipFileInput");
+            const submitButton = document.getElementById("submitButton");
+            const progressContainer = document.getElementById("progressContainer");
+            const progressBar = document.getElementById("progress");
+            const statusMessage = document.getElementById("statusMessage");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                if (!zipFileInput.files || zipFileInput.files.length === 0) {
+                    alert("⚠️ Por favor, selecciona un archivo ZIP.");
+                    return;
+                }
+
+                // Preparar UI
+                submitButton.disabled = true;
+                submitButton.textContent = "Procesando...";
+                progressContainer.style.display = "block";
+                progressBar.style.width = "0%";
+                statusMessage.textContent = "Procesando archivos...";
+
+                // Simular progreso visual (UX mejorada)
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.floor(Math.random() * 8) + 3;
+                    if (progress > 90) progress = 90;
+                    progressBar.style.width = `${progress}%`;
+                }, 200);
+
+                const formData = new FormData();
+                formData.append("zip_file", zipFileInput.files[0]);
+
+                try {
+                    const response = await fetch("/", {
+                        method: "POST",
+                        body: formData,
+                    });
+
+                    clearInterval(interval);
+
+                    if (response.ok && response.headers.get("content-type")?.includes("zip")) {
+                        // Descargar ZIP
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = "organized_files.zip";
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+
+                        progressBar.style.width = "100%";
+                        statusMessage.textContent = "✅ ¡Listo! Archivo descargado.";
+                    } else {
+                        const errorText = await response.text().catch(() => "");
+                        console.error("Error del servidor:", errorText);
+                        progressBar.style.width = "0%";
+                        statusMessage.textContent = "❌ Hubo un problema. Verifica el ZIP.";
+                    }
+                } catch (error) {
+                    clearInterval(interval);
+                    console.error("Error de red:", error);
+                    progressBar.style.width = "0%";
+                    statusMessage.textContent = "⚠️ No se pudo conectar al servidor.";
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Procesar y Descargar";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
